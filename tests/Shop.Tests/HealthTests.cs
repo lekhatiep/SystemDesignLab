@@ -1,23 +1,21 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Shop.Tests;
 
-public class HealthTests : IClassFixture<WebApplicationFactory<Program>>
+[Collection(ShopApiCollection.Name)]
+public class HealthTests
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly HttpClient _client;
 
-    public HealthTests(WebApplicationFactory<Program> factory)
+    public HealthTests(ShopApiFactory factory)
     {
-        _factory = factory;
+        _client = factory.CreateClient();
     }
 
     [Fact]
-    public async Task GetHealth_WhenApiIsRunning_ReturnsOk()
+    public async Task GetHealth_WhenDatabaseIsReachable_ReturnsOk()
     {
-        HttpClient client = _factory.CreateClient();
-
-        HttpResponseMessage response = await client.GetAsync("/health");
+        HttpResponseMessage response = await _client.GetAsync("/health");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }

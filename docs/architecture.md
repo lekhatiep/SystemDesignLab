@@ -6,7 +6,7 @@ Tài liệu này mô tả hệ thống gồm những phần nào, chạy ở đ�
 - Thứ tự làm và tiến độ: [plan_implement.md](plan_implement.md)
 - Quy tắc viết code: [coding_rule.md](coding_rule.md)
 
-> **Trạng thái:** đây là thiết kế, chưa có code. Khi code khác tài liệu, sửa tài liệu trong cùng commit.
+> **Trạng thái:** đang làm giai đoạn 0. Các phần của giai đoạn sau là thiết kế, chưa có code. Khi code khác tài liệu, sửa tài liệu trong cùng commit.
 >
 > Tài liệu cố ý không mô tả cách sửa lỗi của các kịch bản. Đó là phần người học tự tìm.
 
@@ -85,6 +85,7 @@ Phân vai khi gây lỗi ở giai đoạn 4:
 ```text
 src/Shop.Api/
 ├── Program.cs                 # khởi động, đăng ký module
+├── ApiErrors.cs               # mã lỗi và cách trả lỗi chung
 ├── Modules/
 │   ├── Catalog/               # sản phẩm
 │   ├── Inventory/             # tồn kho
@@ -177,6 +178,7 @@ Lỗi trả về theo chuẩn ProblemDetails, kèm trường `code` để k6 ph�
 | --- | --- | --- | --- |
 | 400 | `INVALID_REQUEST` | Dữ liệu gửi lên sai | Có |
 | 404 | `PRODUCT_NOT_FOUND` | Không có sản phẩm | Có |
+| 404 | `ORDER_NOT_FOUND` | Không có đơn | Có |
 | 409 | `OUT_OF_STOCK` | Hết hàng | Không, đếm riêng |
 | 5xx | | Lỗi hệ thống | Có |
 

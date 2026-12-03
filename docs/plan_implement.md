@@ -8,7 +8,7 @@ Tài liệu này cho biết dự án đang ở đâu, việc tiếp theo là gì
 
 ## Tiến độ
 
-**Hiện tại: đã chuẩn bị xong môi trường, chưa bắt đầu code.** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
+**Hiện tại: đang dựng dự án. API và test đã chạy với PostgreSQL trong VM, chưa đóng gói API vào Docker.** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
@@ -95,14 +95,14 @@ Windows đã có .NET 8 runtime và SDK 9. SDK 9 build được project `net8.0`
 
 Dựng dự án:
 
-- [ ] Khởi tạo git, `.gitignore`, `.editorconfig`, `.env.example`
+- [x] Khởi tạo git, `.gitignore`, `.editorconfig`, `.env.example`
 - [x] Tạo solution, `Shop.Api` và `Shop.Tests`
 - [ ] Tạo bảng và migration; migration chạy bằng container riêng trước khi API khởi động
-- [ ] Viết các endpoint trong [architecture.md](architecture.md#5-api-giai-đoạn-01)
-- [ ] Viết `IPlaceOrderStrategy`, bản Naive và phần chọn cách xử lý bằng cấu hình
+- [x] Viết các endpoint trong [architecture.md](architecture.md#5-api-giai-đoạn-01)
+- [x] Viết `IPlaceOrderStrategy`, bản Naive và phần chọn cách xử lý bằng cấu hình
 - [ ] Viết Dockerfile và `docker-compose.yml` có giới hạn tài nguyên
 - [ ] Viết lệnh tạo và reset dữ liệu mẫu
-- [ ] Viết test cho luồng đặt hàng tuần tự
+- [x] Viết test cho luồng đặt hàng tuần tự
 - [ ] Viết `README.md` ở thư mục gốc: cách cài và chạy
 
 **Hoàn thành khi:**
