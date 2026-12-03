@@ -1,0 +1,38 @@
+# .NET build
+bin/
+obj/
+artifacts/
+publish/
+
+# Test
+TestResults/
+*.trx
+coverage*.xml
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Mật khẩu và cấu hình riêng từng máy
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+*.pfx
+*.pem
+*.key
+
+# Claude Code
+.claude/settings.local.json
+
+# Log và file dump
+*.log
+*.dmp
+*.nettrace
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
