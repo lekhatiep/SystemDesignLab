@@ -96,7 +96,7 @@ Windows đã có .NET 8 runtime và SDK 9. SDK 9 build được project `net8.0`
 Dựng dự án:
 
 - [ ] Khởi tạo git, `.gitignore`, `.editorconfig`, `.env.example`
-- [ ] Tạo solution, `Shop.Api` và `Shop.Tests`
+- [x] Tạo solution, `Shop.Api` và `Shop.Tests`
 - [ ] Tạo bảng và migration; migration chạy bằng container riêng trước khi API khởi động
 - [ ] Viết các endpoint trong [architecture.md](architecture.md#5-api-giai-đoạn-01)
 - [ ] Viết `IPlaceOrderStrategy`, bản Naive và phần chọn cách xử lý bằng cấu hình
