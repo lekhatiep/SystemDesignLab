@@ -6,7 +6,7 @@ Tài liệu này mô tả hệ thống gồm những phần nào, chạy ở đ�
 - Thứ tự làm và tiến độ: [plan_implement.md](plan_implement.md)
 - Quy tắc viết code: [coding_rule.md](coding_rule.md)
 
-> **Trạng thái:** đang làm giai đoạn 0. Các phần của giai đoạn sau là thiết kế, chưa có code. Khi code khác tài liệu, sửa tài liệu trong cùng commit.
+> **Trạng thái:** giai đoạn 0 đã xong. Các phần của giai đoạn sau là thiết kế, chưa có code. Khi code khác tài liệu, sửa tài liệu trong cùng commit.
 >
 > Tài liệu cố ý không mô tả cách sửa lỗi của các kịch bản. Đó là phần người học tự tìm.
 
@@ -197,22 +197,22 @@ Không so số liệu giữa hai chế độ.
 
 ### Tài nguyên VM
 
-VM hiện có **2 vCPU, RAM 4GB, ổ đĩa 20GB**. Mức này đủ cho giai đoạn 0 nhưng cần tăng dần:
+VM hiện có **4 vCPU, RAM 4GB, ổ đĩa 20GB**. Mức này đủ cho giai đoạn 0 và 1, sau đó cần tăng dần:
 
 | Trước khi bắt đầu | vCPU | RAM | Ổ đĩa | Lý do |
 | --- | --- | --- | --- | --- |
-| Giai đoạn 0 | 2 | 4GB | 20GB | Giữ nguyên |
-| Giai đoạn 1 | 6 | 6GB | 20GB | API và PostgreSQL cần phần CPU riêng để đo |
-| Giai đoạn 2 | 6 | 6GB | 60GB | Dữ liệu lớn, image và log |
-| Giai đoạn 3 | 6–8 | 8GB | 60GB | Thêm Redis, RabbitMQ, Worker |
+| Giai đoạn 0 | 2 | 4GB | 20GB | Đủ để dựng khung |
+| Giai đoạn 1 | 4 | 4GB | 20GB | API và PostgreSQL cần phần CPU riêng để đo |
+| Giai đoạn 2 | 4 | 4GB | 60GB | Dữ liệu lớn, image và log. Tăng RAM nếu số đo cho thấy thiếu |
+| Giai đoạn 3 | 4 | 8GB | 60GB | Thêm Redis, RabbitMQ, Worker |
 
 Phân chia khi đo ở giai đoạn 1:
 
 | Container | CPU | RAM |
 | --- | --- | --- |
-| Shop.Api | 2 | 1GB |
-| PostgreSQL | 2 | 2GB |
-| Phần còn lại của VM | 2 | 3GB |
+| Shop.Api | 1,5 | 1GB |
+| PostgreSQL | 1,5 | 1GB |
+| Phần còn lại của VM | 1 | khoảng 1,3GB |
 
 Đây là điểm khởi đầu. Nếu đổi cấu hình, phải đo lại tất cả các cách đang so sánh.
 

@@ -8,11 +8,11 @@ Tài liệu này cho biết dự án đang ở đâu, việc tiếp theo là gì
 
 ## Tiến độ
 
-**Hiện tại: đang dựng dự án. API và test đã chạy với PostgreSQL trong VM, chưa đóng gói API vào Docker.** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
+**Hiện tại: giai đoạn 0 đã xong. Việc tiếp theo là giai đoạn 1.** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
-| 0 | Khung dự án | Đang làm |
+| 0 | Khung dự án | Xong |
 | 1 | Đồng thời cao: flash sale | Chưa bắt đầu |
 | 2 | Database và quan sát | Chưa bắt đầu |
 | 3a | Xử lý bất đồng bộ | Chưa bắt đầu |
@@ -97,27 +97,27 @@ Dựng dự án:
 
 - [x] Khởi tạo git, `.gitignore`, `.editorconfig`, `.env.example`
 - [x] Tạo solution, `Shop.Api` và `Shop.Tests`
-- [ ] Tạo bảng và migration; migration chạy bằng container riêng trước khi API khởi động
+- [x] Tạo bảng và migration; migration chạy bằng container riêng trước khi API khởi động
 - [x] Viết các endpoint trong [architecture.md](architecture.md#5-api-giai-đoạn-01)
 - [x] Viết `IPlaceOrderStrategy`, bản Naive và phần chọn cách xử lý bằng cấu hình
-- [ ] Viết Dockerfile và `docker-compose.yml` có giới hạn tài nguyên
-- [ ] Viết lệnh tạo và reset dữ liệu mẫu
+- [x] Viết Dockerfile và `docker-compose.yml` có giới hạn tài nguyên
+- [x] Viết lệnh tạo và reset dữ liệu mẫu
 - [x] Viết test cho luồng đặt hàng tuần tự
-- [ ] Viết `README.md` ở thư mục gốc: cách cài và chạy
+- [x] Viết `README.md` ở thư mục gốc: cách cài và chạy
 
 **Hoàn thành khi:**
 
-- [ ] `docker compose up --build` từ Windows chạy được toàn bộ
-- [ ] Đặt hàng thành công từ Windows và đơn có trong database
-- [ ] Đặt quá tồn kho, gửi tuần tự, nhận `409 OUT_OF_STOCK`
-- [ ] Xóa sạch container và volume rồi chạy lại vẫn được
-- [ ] Mọi test đạt
+- [x] `docker compose up --build` từ Windows chạy được toàn bộ
+- [x] Đặt hàng thành công từ Windows và đơn có trong database
+- [x] Đặt quá tồn kho, gửi tuần tự, nhận `409 OUT_OF_STOCK`
+- [x] Xóa sạch container và volume rồi chạy lại vẫn được
+- [x] Mọi test đạt
 
 ## Giai đoạn 1: Flash sale
 
 **Vấn đề:** 100 sản phẩm được mở bán và rất nhiều người đặt cùng lúc. Sau đợt bán, số đơn và tồn kho không khớp nhau.
 
-**Trước khi bắt đầu:** tăng VM lên 6 vCPU và 6GB RAM.
+**Cấu hình VM:** 4 vCPU, RAM 4GB.
 
 Có hai bài đo, vì 100 sản phẩm có thể hết trong chưa đầy một giây và phần còn lại chỉ đo được tốc độ trả lời "hết hàng".
 

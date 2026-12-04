@@ -24,6 +24,14 @@ builder.Services.AddOrders(builder.Configuration);
 
 var app = builder.Build();
 
+if (args.Contains("migrate"))
+{
+    using IServiceScope scope = app.Services.CreateScope();
+    ShopDbContext dbContext = scope.ServiceProvider.GetRequiredService<ShopDbContext>();
+    await dbContext.Database.MigrateAsync();
+    return;
+}
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
