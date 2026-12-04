@@ -1,0 +1,51 @@
+name: system-design-lab
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      # Để gọi psql trong container mà không cần ghi tên user và database.
+      PGUSER: ${POSTGRES_USER:?}
+      PGDATABASE: ${POSTGRES_DB:?}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    cpus: ${POSTGRES_CPUS:?}
+    mem_limit: ${POSTGRES_MEMORY:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Cập nhật schema rồi thoát. API chỉ khởi động khi bước này thành công.
+  migrate:
+    build: &api-build
+      context: .
+      dockerfile: src/Shop.Api/Dockerfile
+    command: ["migrate"]
+    environment: &api-environment
+      ConnectionStrings__Shop: Host=postgres;Username=${POSTGRES_USER:?};Password=${POSTGRES_PASSWORD:?};Database=${POSTGRES_DB:?}
+      Orders__Strategy: ${ORDERS_STRATEGY:?}
+      Logging__LogLevel__Default: Warning
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build: *api-build
+    environment: *api-environment
+    ports:
+      - "8080:8080"
+    cpus: ${API_CPUS:?}
+    mem_limit: ${API_MEMORY:?}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:

@@ -32,7 +32,7 @@ Sơ đồ kiến trúc theo giai đoạn: xem [architecture.md](architecture.md#
 
 Trước giai đoạn 4, API kết nối thẳng tới database, cache và queue, chưa qua Toxiproxy.
 
-**Môi trường:** máy i7-12700, RAM 16GB. k6, IDE và Claude CLI chạy trên Windows. API và hạ tầng chạy trong Ubuntu Server VM, hiện có 2 vCPU, 4GB RAM, 20GB ổ đĩa và [tăng dần theo giai đoạn](architecture.md#tài-nguyên-vm) đến 6–8 vCPU, 8GB RAM, 60GB ổ đĩa. Nếu Windows bật Hyper-V, WSL2 hoặc VBS thì VMware [chạy chậm hơn](https://knowledge.broadcom.com/external/article/389469/virtualized-intel-vtxept-not-supported-o.html).
+**Môi trường:** máy i7-12700, RAM 16GB. k6, IDE và Claude CLI chạy trên Windows. API và hạ tầng chạy trong Ubuntu Server VM, hiện có 4 vCPU, 4GB RAM, 20GB ổ đĩa và [tăng dần theo giai đoạn](architecture.md#tài-nguyên-vm) đến 8GB RAM, 60GB ổ đĩa. Nếu Windows bật Hyper-V, WSL2 hoặc VBS thì VMware [chạy chậm hơn](https://knowledge.broadcom.com/external/article/389469/virtualized-intel-vtxept-not-supported-o.html).
 
 ## Cấu trúc dự án
 

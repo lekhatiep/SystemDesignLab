@@ -155,7 +155,9 @@ _logger.LogWarning("Order rejected for product {ProductId}", productId);
 ## 10. Git
 
 - `main` luôn build và chạy được.
-- Mỗi giai đoạn một nhánh, tên `stage_<số>`, ví dụ `stage_1`, `stage_3a`.
+- Mỗi giai đoạn một nhánh, tên `stage_<số>`, ví dụ `stage_1`, `stage_3a`, tạo từ `development`.
+- Xong giai đoạn, chủ repo tự merge vào `development`.
+- Claude phải hỏi trước mỗi lần commit và push.
 - Commit nhỏ, một mục đích.
 - Commit message theo dạng `dd/mm/yyyy/hhmmss Nội dung`, giờ 24h, tối đa 500 ký tự, ngắn gọn và dễ hiểu:
 
