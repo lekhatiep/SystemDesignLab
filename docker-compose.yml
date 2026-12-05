@@ -3,6 +3,8 @@ name: system-design-lab
 services:
   postgres:
     image: postgres:18.7
+    # Ghi lại thời gian của từng câu SQL để phân tích sau khi đo.
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}

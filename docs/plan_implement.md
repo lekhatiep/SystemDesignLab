@@ -8,12 +8,12 @@ Tài liệu này cho biết dự án đang ở đâu, việc tiếp theo là gì
 
 ## Tiến độ
 
-**Hiện tại: giai đoạn 0 đã xong. Việc tiếp theo là giai đoạn 1.** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
+**Hiện tại: giai đoạn 1. Đã có công cụ đo, việc tiếp theo là viết dự đoán trong [kịch bản 01](../scenarios/01-flash-sale/README.md).** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
 | 0 | Khung dự án | Xong |
-| 1 | Đồng thời cao: flash sale | Chưa bắt đầu |
+| 1 | Đồng thời cao: flash sale | Đang làm |
 | 2 | Database và quan sát | Chưa bắt đầu |
 | 3a | Xử lý bất đồng bộ | Chưa bắt đầu |
 | 3b | Cache | Chưa bắt đầu |
@@ -130,7 +130,7 @@ Cả hai dùng `constant-arrival-rate` của k6: tốc độ gửi không giảm
 
 Việc cần làm:
 
-- [ ] Viết `load.js` cho bài A và B, cùng lệnh kiểm tra dữ liệu
+- [x] Viết `load.js` cho bài A và B, cùng lệnh kiểm tra dữ liệu
 - [ ] Viết dự đoán trước khi chạy
 - [ ] Tái hiện bán lố với bản Naive, lưu bằng chứng
 - [ ] Viết 3 cách sửa

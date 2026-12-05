@@ -1,0 +1,28 @@
+{
+    "time":  "2026-12-05 12:20:58",
+    "commit":  "aa3f6f2-dirty",
+    "strategy":  "Naive",
+    "stock":  100,
+    "rate":  500,
+    "durationSeconds":  30,
+    "load":  {
+                 "requestsPerSecond":  499.99,
+                 "created":  106,
+                 "outOfStock":  14894,
+                 "failed":  0,
+                 "droppedIterations":  0,
+                 "latencyMedianMs":  0.78,
+                 "latencyP95Ms":  1.15,
+                 "latencyP99Ms":  2.09,
+                 "latencyMaxMs":  26.72
+             },
+    "data":  {
+                 "initialQuantity":  100,
+                 "availableQuantity":  0,
+                 "orderCount":  106,
+                 "orderedQuantity":  106,
+                 "stockNotNegative":  true,
+                 "notOversold":  false,
+                 "stockMatchesOrders":  false
+             }
+}

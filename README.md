@@ -13,7 +13,7 @@ Hệ thống bán hàng thu nhỏ, cố tình đặt vào tình huống tải ca
 
 | Kịch bản | Trạng thái |
 | --- | --- |
-| 01. Flash sale | Chưa bắt đầu |
+| [01. Flash sale](scenarios/01-flash-sale/README.md) | Đang làm |
 
 ## Cần có
 
@@ -66,6 +66,7 @@ Tồn kho phải còn 99.
 | Xem log API | `docker compose logs -f api` |
 | Xem CPU, RAM | `docker stats` |
 | Mở database | `docker compose exec postgres psql` |
+| Kiểm tra dữ liệu sau khi chạy tải | `.\scripts\check.ps1` |
 | Dừng, giữ dữ liệu | `docker compose down` |
 | Dừng, **xóa hết dữ liệu** | `docker compose down -v` |
 
@@ -86,8 +87,10 @@ dotnet user-secrets set "ConnectionStrings:ShopTest" "$db;Database=shop_test" --
 Chạy test (cần PostgreSQL đang chạy, test tự tạo database `shop_test`):
 
 ```powershell
-dotnet test
+dotnet test --filter "Category!=Concurrency"
 ```
+
+Bộ lọc bỏ qua test đồng thời, vì bản gốc Naive có lỗi cố ý nên thường trượt test này. Khi kiểm tra một cách sửa, chạy `dotnet test` không có bộ lọc.
 
 Chạy API trên Windows:
 

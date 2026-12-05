@@ -73,6 +73,26 @@ public class OrderTests
         await AssertDataIsConsistentAsync(productId);
     }
 
+    // Bản gốc (Naive) được phép trượt test này. Các cách sửa phải đạt.
+    [Fact]
+    [Trait("Category", "Concurrency")]
+    public async Task PlaceOrder_WhenManyRequestsArriveTogether_KeepsDataConsistent()
+    {
+        const int stock = 20;
+        const int requestCount = 200;
+        long productId = await _factory.CreateProductAsync(stock);
+
+        var requests = new List<Task<HttpResponseMessage>>();
+        for (int i = 0; i < requestCount; i++)
+        {
+            requests.Add(PlaceOrderAsync(productId, quantity: 1));
+        }
+
+        await Task.WhenAll(requests);
+
+        await AssertDataIsConsistentAsync(productId);
+    }
+
     [Fact]
     public async Task PlaceOrder_WhenQuantityExceedsStock_ReturnsOutOfStockAndKeepsStock()
     {

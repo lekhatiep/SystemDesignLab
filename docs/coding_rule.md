@@ -141,7 +141,7 @@ _logger.LogWarning("Order rejected for product {ProductId}", productId);
 - Không dùng EF Core InMemory, vì nó không có hành vi đồng thời của PostgreSQL.
 - Test dùng database riêng, không dùng database đang đo.
 - Tên test theo dạng `<Hành động>_<Điều kiện>_<Kết quả>`, ví dụ `PlaceOrder_WhenStockIsZero_ReturnsOutOfStock`.
-- Cùng một bộ test chạy cho mọi cách xử lý. Bản gốc được phép trượt test đồng thời, và điều này phải được ghi rõ trong test.
+- Cùng một bộ test chạy cho mọi cách xử lý. Bản gốc được phép trượt test đồng thời, và điều này phải được ghi rõ trong test. Test đồng thời gắn `[Trait("Category", "Concurrency")]` để lọc được.
 - Không sửa hay nới lỏng test có sẵn chỉ để code mới được đạt.
 - Chạy các test liên quan sau khi viết code. Không nói test đạt khi chưa chạy.
 
