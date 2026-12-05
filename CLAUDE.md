@@ -78,6 +78,17 @@ Lab để người dùng tự rèn năng lực senior backend. Giá trị nằm 
 - Claude làm: hạ tầng, khung API, bản gốc có lỗi, script k6, test đúng sai, review khi được yêu cầu.
 - Người dùng làm: dự đoán, phân tích, viết cách sửa, đo, `decision.md`, `postmortem.md`.
 
+## Pha làm việc
+
+Đầu mỗi phiên, đọc bảng tiến độ trong `docs/plan_implement.md`, rồi nói pha hiện tại ngay ở câu đầu tiên. Ví dụ: "**Pha: học (giai đoạn 1, flash sale).** Tôi chỉ gợi ý và review, không sửa code."
+
+- **Đang dựng:** dựng mọi thứ của giai đoạn, gồm file gợi ý 3 mức trong `scenarios/<kịch bản>/hints/`.
+- **Đang học:** chỉ trả lời, gợi ý, review. Không sửa code của người dùng. Gặp lỗi công cụ (test, script, hạ tầng):
+  - Chặn người dùng làm tiếp: sửa ngay, gọn, rồi quay lại bài học.
+  - Không gấp: ghi vào mục "Việc chờ pha dựng" trong `docs/plan_implement.md`.
+- Người dùng nhờ việc của pha khác: hỏi lại trước khi làm.
+- Chỉ đổi pha khi người dùng nói rõ, và cập nhật bảng tiến độ.
+
 ## Tài liệu
 
 Đọc trước khi làm:

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 using Shop.Api.Data;
 using Shop.Api.Modules.Catalog;
 using Shop.Api.Modules.Inventory;
@@ -12,6 +13,8 @@ namespace Shop.Tests;
 public class ShopApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const decimal ProductPrice = 99.50m;
+
+    private const int MaxTestConnections = 20;
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -26,7 +29,14 @@ public class ShopApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             throw new InvalidOperationException("Connection string 'ShopTest' is missing.");
         }
 
-        builder.UseSetting("ConnectionStrings:Shop", connectionString);
+        // PostgreSQL chỉ nhận 100 kết nối. Nếu không giới hạn, test đồng thời mở
+        // gần hết số đó và làm các test khác lỗi vì không kết nối được.
+        var connection = new NpgsqlConnectionStringBuilder(connectionString)
+        {
+            MaxPoolSize = MaxTestConnections
+        };
+
+        builder.UseSetting("ConnectionStrings:Shop", connection.ConnectionString);
     }
 
     public async Task InitializeAsync()

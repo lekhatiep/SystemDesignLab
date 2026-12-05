@@ -8,17 +8,24 @@ Tài liệu này cho biết dự án đang ở đâu, việc tiếp theo là gì
 
 ## Tiến độ
 
-**Hiện tại: giai đoạn 1. Đã có công cụ đo, việc tiếp theo là viết dự đoán trong [kịch bản 01](../scenarios/01-flash-sale/README.md).** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
+**Hiện tại: giai đoạn 1, pha học. Việc tiếp theo là Bước 3 trong [kịch bản 01](../scenarios/01-flash-sale/README.md): viết các cách sửa.** Thông tin VM nằm trong [architecture.md](architecture.md#mạng-và-cổng).
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
 | 0 | Khung dự án | Xong |
-| 1 | Đồng thời cao: flash sale | Đang làm |
+| 1 | Đồng thời cao: flash sale | Đang học |
 | 2 | Database và quan sát | Chưa bắt đầu |
 | 3a | Xử lý bất đồng bộ | Chưa bắt đầu |
 | 3b | Cache | Chưa bắt đầu |
 | 4 | Chịu lỗi | Chưa bắt đầu |
 | 5 | Mở rộng và triển khai | Chưa bắt đầu |
+
+Mỗi giai đoạn đi qua các trạng thái `Chưa bắt đầu` → `Đang dựng` → `Đang học` → `Xong`:
+
+- **Đang dựng:** Claude dựng mọi thứ của giai đoạn: code lỗi, script đo, test, đề bài, file gợi ý 3 mức. Xong khi người học chạy thử được một vòng đầy đủ.
+- **Đang học:** người học tự làm, Claude chỉ gợi ý và review, không sửa code.
+
+Chỉ đổi trạng thái khi người học nói rõ. Nên dùng một phiên Claude riêng cho mỗi pha.
 
 Chỉ sang giai đoạn sau khi giai đoạn trước đạt mọi tiêu chí hoàn thành. Không đặt lịch theo số giờ.
 
@@ -211,3 +218,9 @@ Khi đơn được xử lý sau, thời gian trả lời HTTP không còn so đ�
 - Đánh dấu việc xong trong cùng commit với việc đó.
 - Đổi trạng thái giai đoạn khi mọi tiêu chí hoàn thành đã đạt.
 - Nếu đổi phạm vi hoặc tiêu chí, ghi lý do trong commit và sửa [Description_SystemDesignLab.md](Description_SystemDesignLab.md) nếu bị ảnh hưởng.
+
+## Việc chờ pha dựng
+
+Lỗi công cụ không gấp phát hiện trong pha học. Xử lý ở lần dựng tiếp theo.
+
+Chưa có.

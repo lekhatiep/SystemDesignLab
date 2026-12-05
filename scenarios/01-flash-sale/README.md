@@ -116,7 +116,7 @@ docker compose exec postgres psql -c "SELECT calls, round(mean_exec_time::numeri
 
 | Cách | Số lần chạy | Số lần đúng cả ba điều kiện | Số đơn | Tồn kho còn |
 | --- | --- | --- | --- | --- |
-| Naive | | | | |
+| Naive | 3 | 0 | 105 | 0 |
 
 ### Kết quả bài B
 
@@ -130,4 +130,4 @@ Ghi trung vị của các lần chạy.
 
 ## Khi bí
 
-Hỏi Claude và nói rõ mức gợi ý: **mức 1** (câu hỏi dẫn dắt), **mức 2** (tên khái niệm cần đọc) hoặc **mức 3** (hướng giải, chưa có code).
+Mở [file gợi ý](hints/README.md), bắt đầu từ mức 1. Nếu vẫn chưa đủ, hỏi Claude và nói rõ bạn bí ở hướng nào, mức nào.
